@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>Ajouter une Performance</h2>
+    
+    <form method="POST" action="{{ url_for('add_performance') }}">
+        <div class="form-group">
+            <label for="exercice_id">Exercice</label>
+            <select id="exercice_id" name="exercice_id" required>
+                <option value="">-- Choisir un exercice --</option>
+                {% for ex in exercices %}
+                    <option value="{{ ex.id }}">{{ ex.muscle_nom }} - {{ ex.nom }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="date_perf">Date</label>
+            <input type="date" id="date_perf" name="date_perf" required>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+                <label for="series">Séries</label>
+                <input type="number" id="series" name="series" min="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="reps">Répétitions</label>
+                <input type="number" id="reps" name="reps" min="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="poids">Poids (kg)</label>
+                <input type="number" step="0.5" id="poids" name="poids" min="0" required>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Enregistrer la performance</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h1 style="color: var(--primary); margin-bottom: 2rem; text-align: center;">Mettre à jour un niveau</h1>
+    
+    <form method="POST" action="{{ url_for('validate') }}">
+        <div class="form-group">
+            <label for="exercice_id">Choisissez l'exercice :</label>
+            <select name="exercice_id" id="exercice_id" required>
+                <option value="">-- Sélectionner --</option>
+                {% for exercice in exercices %}
+                <option value="{{ exercice.id }}">{{ exercice.nom }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="niveau_id">Nouveau niveau d'acquisition :</label>
+            <select name="niveau_id" id="niveau_id" required>
+                <option value="">-- Sélectionner --</option>
+                {% for niveau in niveaux %}
+                <option value="{{ niveau.id }}">{{ niveau.nom }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <button type="submit" class="btn">Valider la progression</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

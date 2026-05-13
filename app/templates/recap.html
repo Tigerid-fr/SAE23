@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="profile-header">
+    <h1>Mes Performances</h1>
+    <p style="color: var(--text-muted);">Suivi de ma progression par cycle et groupe musculaire.</p>
+</div>
+
+{% for cycle in cycles %}
+<div class="card cycle-section">
+    <h2 class="cycle-title">{{ cycle.nom }} ({{ cycle.code }})</h2>
+    
+    {% for muscle in cycle.muscles %}
+    <div class="muscle-group">
+        <h3 class="muscle-title">{{ muscle.nom }}</h3>
+        
+        <ul class="exercise-list">
+            {% for exercice in muscle.exercices %}
+            <li class="exercise-item">
+                <span style="font-weight: 500;">{{ exercice.nom }} <span style="color: var(--text-muted); font-size: 0.9em;">({{ exercice.code }})</span></span>
+                <span class="badge badge-{{ exercice.niveau_valeur if exercice.niveau_valeur is not none else 0 }}">
+                    {{ exercice.niveau_nom if exercice.niveau_nom else 'Non défini' }}
+                </span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p>Aucune donnée trouvée. Avez-vous bien initialisé la base de données ?</p>
+</div>
+{% endfor %}
+
+{% endblock %}

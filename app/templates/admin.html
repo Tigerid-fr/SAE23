@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Panneau d'Administration</h2>
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">Gérez la base de données de l'application.</p>
+
+    <div class="stats-grid">
+        <!-- Ajouter un Exercice -->
+        <div>
+            <h3 style="color: var(--primary);">Ajouter un Exercice</h3>
+            <form method="POST" action="{{ url_for('admin_add_exercice') }}">
+                <div class="form-group">
+                    <label>Nom de l'exercice</label>
+                    <input type="text" name="nom" required>
+                </div>
+                <div class="form-group">
+                    <label>Code (ex: DC, SQ)</label>
+                    <input type="text" name="code" required>
+                </div>
+                <div class="form-group">
+                    <label>Groupe Musculaire</label>
+                    <select name="muscle_id" required>
+                        {% for m in muscles %}
+                            <option value="{{ m.id }}">{{ m.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn">Ajouter</button>
+            </form>
+        </div>
+
+        <!-- Listes actuelles -->
+        <div>
+            <h3 style="color: var(--primary);">Groupes Musculaires Existant</h3>
+            <ul>
+                {% for m in muscles %}
+                    <li style="margin-bottom: 0.5rem;">{{ m.nom }} <span style="color: var(--text-muted); font-size: 0.8rem;">({{ m.code }})</span></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

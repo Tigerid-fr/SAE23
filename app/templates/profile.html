@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card profile-header">
+    <h1>Bienvenue, {{ current_user.username }}</h1>
+    <p style="color: var(--text-muted); font-size: 1.2rem;">Suivez votre évolution physique.</p>
+</div>
+
+<div class="stats-grid">
+    <!-- SVG Corps Humain interactif -->
+    <div class="card" style="text-align: center;">
+        <h3 style="color: var(--primary); margin-bottom: 1rem;">Votre Corps</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">Cliquez sur un groupe musculaire pour voir les stats.</p>
+        
+        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;">
+            <!-- VUE DE FACE -->
+            <div>
+                <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">De Face</h4>
+                <svg viewBox="0 0 200 400" class="body-svg" style="max-height: 350px; width: auto;">
+                    <!-- Tête -->
+                    <circle cx="100" cy="40" r="25" fill="#404040" />
+                    <!-- Epaules -->
+                    <path class="muscle-path" data-muscle="EPA" d="M 50 80 Q 100 60 150 80 L 160 100 L 40 100 Z" />
+                    <text x="100" y="90" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Épaules</text>
+                    <!-- Pectoraux -->
+                    <path class="muscle-path" data-muscle="PEC" d="M 60 105 L 140 105 L 130 150 L 70 150 Z" />
+                    <text x="100" y="130" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Pecs</text>
+                    <!-- Abdominaux -->
+                    <path class="muscle-path" data-muscle="ABS" d="M 75 155 L 125 155 L 120 220 L 80 220 Z" />
+                    <text x="100" y="190" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Abs</text>
+                    <!-- Biceps G & D -->
+                    <path class="muscle-path" data-muscle="BIC" d="M 45 105 L 20 180 L 35 185 L 55 105 Z" />
+                    <path class="muscle-path" data-muscle="BIC" d="M 155 105 L 180 180 L 165 185 L 145 105 Z" />
+                    <text x="35" y="150" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Bic</text>
+                    <text x="165" y="150" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Bic</text>
+                    <!-- Quadriceps -->
+                    <path class="muscle-path" data-muscle="QUAD" d="M 75 230 L 125 230 L 130 310 L 105 310 L 100 240 L 95 310 L 70 310 Z" />
+                    <text x="100" y="280" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Quads</text>
+                </svg>
+            </div>
+
+            <!-- VUE DE DOS -->
+            <div>
+                <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">De Dos</h4>
+                <svg viewBox="0 0 200 400" class="body-svg" style="max-height: 350px; width: auto;">
+                    <!-- Tête -->
+                    <circle cx="100" cy="40" r="25" fill="#404040" />
+                    <!-- Trapèzes -->
+                    <path class="muscle-path" data-muscle="TRAP" d="M 60 70 Q 100 50 140 70 L 120 120 L 80 120 Z" />
+                    <text x="100" y="90" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Trapèzes</text>
+                    <!-- Dorsaux -->
+                    <path class="muscle-path" data-muscle="DOR" d="M 40 100 L 160 100 L 140 160 L 120 120 L 80 120 L 60 160 Z" />
+                    <text x="100" y="140" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Dorsaux</text>
+                    <!-- Lombaires/Bas du dos -->
+                    <path class="muscle-path" data-muscle="DOR" d="M 60 165 L 140 165 L 120 200 L 80 200 Z" />
+                    <!-- Triceps G & D -->
+                    <path class="muscle-path" data-muscle="TRI" d="M 45 105 L 20 180 L 35 185 L 55 105 Z" />
+                    <path class="muscle-path" data-muscle="TRI" d="M 155 105 L 180 180 L 165 185 L 145 105 Z" />
+                    <text x="35" y="150" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Tri</text>
+                    <text x="165" y="150" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Tri</text>
+                    <!-- Fessiers -->
+                    <path class="muscle-path" data-muscle="FES" d="M 70 205 L 130 205 L 135 245 L 100 255 L 65 245 Z" />
+                    <text x="100" y="235" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Fessiers</text>
+                    <!-- Ischios -->
+                    <path class="muscle-path" data-muscle="ISCH" d="M 68 250 L 132 250 L 128 310 L 105 310 L 100 260 L 95 310 L 72 310 Z" />
+                    <text x="100" y="285" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Ischios</text>
+                    <!-- Mollets -->
+                    <path class="muscle-path" data-muscle="MOL" d="M 72 315 L 128 315 L 120 380 L 105 380 L 100 320 L 95 380 L 80 380 Z" />
+                    <text x="100" y="350" fill="white" font-size="10" text-anchor="middle" pointer-events="none">Mollets</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graphiques -->
+    <div class="card">
+        <h3 style="color: var(--primary); margin-bottom: 1rem;" id="chart-title">Évolution - <span style="color: var(--text-main);">Sélectionnez un muscle</span></h3>
+        
+        <div id="charts-container">
+            <p style="color: var(--text-muted); text-align: center; margin-top: 5rem;">Aucune donnée à afficher pour le moment.</p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const muscles = document.querySelectorAll('.muscle-path');
+    const chartsContainer = document.getElementById('charts-container');
+    const chartTitle = document.getElementById('chart-title');
+    
+    // Pour garder les instances de graphiques et les détruire si besoin
+    let chartInstances = [];
+
+    muscles.forEach(muscle => {
+        muscle.addEventListener('click', () => {
+            const code = muscle.getAttribute('data-muscle');
+            
+            // Mise à jour visuelle du clic
+            muscles.forEach(m => m.style.fill = '');
+            muscle.style.fill = 'var(--primary)';
+            
+            // Fetch API
+            fetch(`/api/stats/${code}`)
+                .then(res => res.json())
+                .then(data => {
+                    // Nettoyer l'ancien container
+                    chartInstances.forEach(c => c.destroy());
+                    chartInstances = [];
+                    chartsContainer.innerHTML = '';
+                    
+                    if (Object.keys(data).length === 0) {
+                        chartTitle.innerHTML = `Évolution - <span style="color: white;">${code}</span>`;
+                        chartsContainer.innerHTML = '<p style="color: var(--text-muted); text-align: center; margin-top: 5rem;">Aucune performance enregistrée pour ce muscle.</p>';
+                        return;
+                    }
+
+                    chartTitle.innerHTML = `Évolution - <span style="color: white;">${code}</span>`;
+
+                    // Créer un canvas pour chaque exercice du muscle
+                    for (const [exerciceName, perfData] of Object.entries(data)) {
+                        const wrapper = document.createElement('div');
+                        wrapper.style.marginBottom = '2rem';
+                        
+                        const title = document.createElement('h4');
+                        title.innerText = exerciceName;
+                        title.style.color = 'var(--text-muted)';
+                        
+                        const canvas = document.createElement('canvas');
+                        wrapper.appendChild(title);
+                        wrapper.appendChild(canvas);
+                        chartsContainer.appendChild(wrapper);
+
+                        const ctx = canvas.getContext('2d');
+                        const newChart = new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: perfData.dates,
+                                datasets: [{
+                                    label: 'Poids max (kg)',
+                                    data: perfData.poids,
+                                    borderColor: '#e63946',
+                                    backgroundColor: 'rgba(230, 57, 70, 0.2)',
+                                    borderWidth: 2,
+                                    tension: 0.3,
+                                    fill: true
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                scales: {
+                                    y: {
+                                        beginAtZero: false,
+                                        grid: { color: '#404040' },
+                                        ticks: { color: '#9ca3af' }
+                                    },
+                                    x: {
+                                        grid: { color: '#404040' },
+                                        ticks: { color: '#9ca3af' }
+                                    }
+                                },
+                                plugins: {
+                                    legend: { labels: { color: '#f1f5f9' } }
+                                }
+                            }
+                        });
+                        chartInstances.push(newChart);
+                    }
+                });
+        });
+    });
+});
+</script>
+{% endblock %}
